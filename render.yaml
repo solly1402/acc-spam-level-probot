@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: probot-xp-farmer
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev || npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TOKEN
+        sync: false
+      - key: CHANNEL_ID
+        sync: false
+      - key: MIN_INTERVAL_MS
+        value: "63000"
+      - key: MAX_INTERVAL_MS
+        value: "88000"
+      - key: ENABLE_REST_BREAKS
+        value: "true"
+      - key: TIMEZONE
+        value: Asia/Ho_Chi_Minh
+      - key: RSS_SOFT_LIMIT_MB
+        value: "400"

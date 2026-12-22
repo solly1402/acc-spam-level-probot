@@ -1,4 +1,5 @@
 {
-    "Token": "tokenhere",
-    "Channel": "channel id for spam" 
+  "Token": "tokenhere",
+  "Channel": "channel id for spam",
+  "Prefix": "="
 }
