@@ -1,0 +1,22 @@
+name: Render 24/7 Keep-Alive Health Check
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping Render /health endpoint
+        env:
+          HEALTH_URL: ${{ vars.RENDER_HEALTH_URL || 'https://probot-xp-farmer.onrender.com/health' }}
+        run: |
+          echo "Pinging ${HEALTH_URL} ..."
+          RESPONSE=$(curl -fsSL --retry 2 --retry-delay 3 --max-time 25 "${HEALTH_URL}")
+          echo "Response: ${RESPONSE}"
