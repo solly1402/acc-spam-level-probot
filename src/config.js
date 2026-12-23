@@ -103,7 +103,7 @@ function loadConfig() {
     cleanValue(fileConfig.Prefix) ||
     '=';
 
-  const port = parseIntSetting(process.env.PORT, 10000, 1, 65535);
+  const port = parseIntSetting(process.env.PORT || process.env.SERVER_PORT, 10000, 1, 65535);
   const host = cleanValue(process.env.HOST) || '0.0.0.0';
 
   // ProBot XP has a 60-second cooldown per message; 63s-88s maximizes XP with natural jitter.
